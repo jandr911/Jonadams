@@ -14,3 +14,7 @@ export function mailHref(email: string, subject: string, body?: string) {
   const query = `subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
   return `mailto:${email}?${query}`;
 }
+
+export function webHref(value: string) {
+  return !value || /^(https?:|mailto:)/i.test(value) ? value : `https://${value.replace(/^\/+/, "")}`;
+}

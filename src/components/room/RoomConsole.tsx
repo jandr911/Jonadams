@@ -9,6 +9,8 @@ export interface ConsoleKey {
   label: string;
   accent?: string;
   href?: string;
+  glyph?: React.ReactNode;
+  external?: boolean;
 }
 
 interface RoomConsoleProps {
@@ -35,7 +37,7 @@ export default function RoomConsole({ keys, screens, label, crt = false, preview
         {keys.map((k, i) => {
           const body = (
             <>
-              <span className="stage__key-index">{k.index}</span>
+              {k.glyph ?? <span className="stage__key-index">{k.index}</span>}
               <span className="stage__key-label">{k.label}</span>
             </>
           );
@@ -43,7 +45,16 @@ export default function RoomConsole({ keys, screens, label, crt = false, preview
           const on = i === active;
           const select = preview ? { onPointerEnter: () => setActive(i), onFocus: () => setActive(i) } : undefined;
           return k.href ? (
-            <RoomLink key={k.id} href={k.href} className="stage__key" data-active={on || undefined} style={style} {...select}>
+            <RoomLink
+              key={k.id}
+              href={k.href}
+              className="stage__key"
+              data-active={on || undefined}
+              style={style}
+              target={k.external ? "_blank" : undefined}
+              rel={k.external ? "noreferrer" : undefined}
+              {...select}
+            >
               {body}
             </RoomLink>
           ) : (

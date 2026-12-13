@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { updateTag } from "next/cache";
 import { redirect, unstable_rethrow } from "next/navigation";
 import type { FormState } from "@/components/admin/ActionForm";
+import { webHref } from "@/components/room/contact";
 import { youtubeIdFrom } from "@/components/youtube";
 import { DEFAULT_COPY, isCopyKey, type CopySection } from "@/content/copy";
 import { MERCH_KINDS, MERCH_SIZES, VIDEO_KINDS, type MerchKind, type MerchSize, type PostBlock, type VideoKind } from "@/content/site";
@@ -276,7 +277,7 @@ export async function removeMerch(_prev: FormState, formData: FormData): Promise
 export async function saveLink(_prev: FormState, formData: FormData): Promise<FormState> {
   return run(async (db) => {
     const id = text(formData, "id");
-    const values = { label: must(formData, "label", "the name"), href: text(formData, "href") };
+    const values = { label: must(formData, "label", "the name"), href: webHref(text(formData, "href")), handle: text(formData, "handle"), note: text(formData, "note") };
     if (id) check((await db.from("links").update(values).eq("id", id)).error);
     else check((await db.from("links").insert({ ...values, position: await nextPosition(db, "links") })).error);
   });
