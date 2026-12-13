@@ -5008,12 +5008,77 @@ ul.admin-steps {
   height: 16px;
   color: var(--gold);
 }
-.site-credit--room {
-  width: min(100% - 32px, 720px);
-  margin: 48px auto 24px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
 .site-credit--join {
   font-size: 10px;
+}
+.credit-card__by {
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.credit-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.credit-card.social-card--screen {
+  grid-template-rows: 1fr auto auto auto;
+  grid-template-areas:
+    "index glyph"
+    "by glyph"
+    "name glyph"
+    "links links";
+}
+.credit-card.social-card--screen .credit-card__by {
+  grid-area: by;
+  align-self: end;
+  font-size: max(10px, 0.8cqw);
+}
+.credit-card.social-card--screen .credit-card__links {
+  grid-area: links;
+  gap: 0.8cqw 2cqw;
+  margin-top: 1cqw;
+  font-size: max(10px, 0.85cqw);
+}
+.credit-card.social-card--screen .site-credit__glyph {
+  width: max(14px, 1.3cqw);
+  height: max(14px, 1.3cqw);
+}
+.credit-card.social-card--phone {
+  grid-template-areas:
+    "glyph by"
+    "glyph name"
+    "glyph links";
+  row-gap: 6px;
+}
+.credit-card.social-card--phone .credit-card__by {
+  grid-area: by;
+  font-size: 11px;
+}
+.credit-card.social-card--phone .credit-card__links {
+  grid-area: links;
+  gap: 8px 16px;
+  margin-top: 4px;
+  font-size: 11px;
+}
+.site-credit--stage {
+  position: absolute;
+  left: 9%;
+  bottom: 13%;
+  z-index: 2;
+  gap: 0.6cqw 1.4cqw;
+  font-size: max(10px, 0.72cqw);
+}
+.site-credit--stage .site-credit__links {
+  gap: 0.6cqw 1.2cqw;
+}
+.site-credit--stage .site-credit__glyph {
+  width: max(12px, 1cqw);
+  height: max(12px, 1cqw);
+}
+@media (max-width: 720px), (max-aspect-ratio: 3 / 2) {
+  .site-credit--stage {
+    display: none;
+  }
 }
