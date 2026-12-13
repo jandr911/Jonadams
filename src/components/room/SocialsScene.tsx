@@ -3,6 +3,8 @@ import { getContent } from "@/lib/content";
 import { indexLabel } from "../city/layout";
 import { webHref } from "./contact";
 import PagedConsole, { type WallPage } from "./PagedConsole";
+import type { ConsoleKey } from "./RoomConsole";
+import SiteCredit, { CreditCard, creditLinks } from "./SiteCredit";
 import { SocialCard, SocialsSoon } from "./SocialCard";
 import SocialGlyph, { socialKind } from "./SocialGlyph";
 
@@ -148,23 +150,44 @@ export function SocialsBackdrop() {
   );
 }
 
+interface WallEntry {
+  key: ConsoleKey;
+  screen: React.ReactNode;
+}
+
 export default async function SocialsScene({ links }: { links: LinkRow[] }) {
   const { copy } = await getContent();
-  const { ROOMS } = copy;
+  const { ROOMS, CREDIT } = copy;
   const PAGE = ROOMS.socials.frames;
-  const pages: WallPage[] = Array.from({ length: Math.ceil(links.length / PAGE) }, (_, p) => {
-    const items = links.slice(p * PAGE, (p + 1) * PAGE);
-    return {
-      keys: items.map((l, j) => ({
-        id: l.id,
-        index: indexLabel(p * PAGE + j),
-        label: l.label,
-        href: webHref(l.href),
-        external: true,
-        glyph: <SocialGlyph kind={socialKind(webHref(l.href))} className="stage__key-glyph" />,
-      })),
-      screens: items.map((l, j) => <SocialCard key={l.id} link={l} index={indexLabel(p * PAGE + j)} copy={copy} className="social-card--screen" mirrorsKey />),
-    };
+  const entries: WallEntry[] = links.map((l, i) => ({
+    key: {
+      id: l.id,
+      index: indexLabel(i),
+      label: l.label,
+      href: webHref(l.href),
+      external: true,
+      glyph: <SocialGlyph kind={socialKind(webHref(l.href))} className="stage__key-glyph" />,
+    },
+    screen: <SocialCard key={l.id} link={l} index={indexLabel(i)} copy={copy} className="social-card--screen" mirrorsKey />,
+  }));
+  const [creditFirst] = creditLinks(copy);
+  if (creditFirst && entries.length > 0) {
+    const index = indexLabel(entries.length);
+    entries.push({
+      key: {
+        id: "credit",
+        index,
+        label: CREDIT.name || CREDIT.label,
+        href: creditFirst.href,
+        external: creditFirst.external,
+        glyph: <SocialGlyph kind={creditFirst.kind} className="stage__key-glyph" />,
+      },
+      screen: <CreditCard key="credit" copy={copy} index={index} className="social-card--screen" mirrorsKey />,
+    });
+  }
+  const pages: WallPage[] = Array.from({ length: Math.ceil(entries.length / PAGE) }, (_, p) => {
+    const items = entries.slice(p * PAGE, (p + 1) * PAGE);
+    return { keys: items.map((e) => e.key), screens: items.map((e) => e.screen) };
   });
   return (
     <>
@@ -176,6 +199,7 @@ export default async function SocialsScene({ links }: { links: LinkRow[] }) {
           <SocialsSoon copy={copy} className="merch-soon--screen" />
         </div>
       )}
+      <SiteCredit copy={copy} className="site-credit--stage" />
     </>
   );
 }
