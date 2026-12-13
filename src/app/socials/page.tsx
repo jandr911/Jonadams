@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Room, { roomLinks, roomMetadata } from "@/components/Room";
 import { indexLabel, placeById } from "@/components/city/layout";
-import SiteCredit from "@/components/room/SiteCredit";
+import { CreditCard, creditLinks } from "@/components/room/SiteCredit";
 import { SocialCard, SocialsSoon } from "@/components/room/SocialCard";
 import SocialsScene from "@/components/room/SocialsScene";
 import { getContent } from "@/lib/content";
@@ -14,18 +14,26 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SocialsPage() {
   const { copy, links: allLinks } = await getContent();
   const links = allLinks.filter((l) => l.href);
-  const phone =
-    links.length > 0 ? (
-      <ul className="stage__list">
-        {links.map((l, i) => (
-          <li key={l.id}>
-            <SocialCard link={l} index={indexLabel(i)} copy={copy} className="social-card--phone" />
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <SocialsSoon copy={copy} className="merch-soon--phone" />
-    );
+  const credit = creditLinks(copy).length > 0 && (
+    <li>
+      <CreditCard copy={copy} className="social-card--phone" />
+    </li>
+  );
+  const phone = (
+    <>
+      {links.length === 0 && <SocialsSoon copy={copy} className="merch-soon--phone" />}
+      {(links.length > 0 || credit) && (
+        <ul className="stage__list">
+          {links.map((l, i) => (
+            <li key={l.id}>
+              <SocialCard link={l} index={indexLabel(i)} copy={copy} className="social-card--phone" />
+            </li>
+          ))}
+          {credit}
+        </ul>
+      )}
+    </>
+  );
   return (
     <Room
       district="socials"
@@ -35,7 +43,6 @@ export default async function SocialsPage() {
         plaques: copy.SOCIALS_DESK,
         links: roomLinks(["club", "listen", "watch", "creatives", "merch", "blog"]),
         sign: { eyebrow: copy.SOCIALS.eyebrow, title: placeById("socials").label },
-        article: <SiteCredit copy={copy} className="site-credit--room" />,
       }}
     />
   );
