@@ -133,6 +133,7 @@ export const SEARCH = {
     creatives: "The Creatives, picked by {artist}",
     merch: "{artist} merch from Detroit",
     blog: "{artist} blog",
+    socials: "Follow {artist}",
   },
   llms: {
     about: "The official site of {artist}, known as {nickname}, a musician and visual artist from {city}.",
@@ -190,6 +191,13 @@ export const ROOMS = {
     frames: 6,
     more: "More · {page}/{pages}",
     moreLabel: "Show more posts, page {next} of {pages}",
+  },
+  socials: {
+    description: "Follow Jonathan Adams: every account he posts on, pasted up in The Belt, downtown Detroit's mural alley.",
+    console: "Posters on the wall",
+    frames: 6,
+    more: "More · {page}/{pages}",
+    moreLabel: "Show more accounts, page {next} of {pages}",
   },
 };
 
@@ -256,6 +264,34 @@ export const BLOG_DESK = [
   { label: "Listen", note: "Back to the booth", href: "/listen" },
   { label: "Club Adams", note: "Back to the front door", href: "/club" },
 ];
+
+export const SOCIALS = {
+  eyebrow: "The Belt",
+  soon: "Accounts coming soon",
+  soonNote: "Jonathan's accounts get pasted up here. Join the list and hear first.",
+  join: "Join the list",
+  follow: "Follow on {name}",
+};
+
+export const SOCIALS_DESK = [
+  { label: "Blog", note: "Notes from Jonathan", href: "/blog" },
+  { label: "Club Adams", note: "Back to the front door", href: "/club" },
+];
+
+export const CREDIT = {
+  label: "Website by",
+  name: "",
+  instagram: "",
+  email: "",
+  whatsapp: "",
+  website: "",
+  instagramLabel: "Instagram",
+  emailLabel: "Email",
+  whatsappLabel: "WhatsApp",
+  websiteLabel: "Website",
+  subject: "About a website like {name}",
+  message: "Hi, I found you through {name}.",
+};
 
 export const GET_LISTED = {
   ask: "Want on the wall?",

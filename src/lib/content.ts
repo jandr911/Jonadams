@@ -13,6 +13,8 @@ export function commentsTag(postId: string) {
 
 export interface LinkRow extends SiteLink {
   id: string;
+  handle: string;
+  note: string;
 }
 
 export interface SiteContent {
@@ -151,7 +153,7 @@ export async function getContent(): Promise<SiteContent> {
     db.from("creatives").select("id, slug, name, craft, city, bio, photo, youtube, links").order("position").order("id"),
     db.from("merch").select("id, name, kind, price, note, photo, sizes").order("position").order("id"),
     db.from("posts").select(POST_COLUMNS).eq("published", true).order("published_on", { ascending: false }).order("created_at", { ascending: false }),
-    db.from("links").select("id, label, href").order("position").order("id"),
+    db.from("links").select("id, label, href, handle, note").order("position").order("id"),
   ]);
   if (copy.error) fail("site_copy", copy.error.message);
   if (videos.error) fail("videos", videos.error.message);

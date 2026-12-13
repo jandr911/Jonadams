@@ -3,6 +3,7 @@ import { getContent } from "@/lib/content";
 import { mailHref, phoneDigits, telHref, whatsappHref } from "./contact";
 import CopyValue from "./CopyValue";
 import JoinDialog from "./JoinDialog";
+import SiteCredit from "./SiteCredit";
 
 interface ContactRow {
   label: string;
@@ -108,6 +109,7 @@ export default async function JoinCard() {
       <span className="join-card__meta">
         © {SITE.year} {SITE.artist} · {SITE.city}
       </span>
+      <SiteCredit copy={copy} className="site-credit--join" />
     </JoinDialog>
   );
 }
