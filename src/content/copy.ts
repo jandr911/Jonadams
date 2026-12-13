@@ -9,6 +9,7 @@ import {
   CLUB_WALLS,
   CONTACT,
   CREATIVES_DESK,
+  CREDIT,
   DESCRIPTION,
   DISTRICT_EYEBROW,
   GET_LISTED,
@@ -25,6 +26,8 @@ import {
   ROOM_NAV,
   SEARCH,
   SITE,
+  SOCIALS,
+  SOCIALS_DESK,
   TAGLINE,
   WATCH_DESK,
 } from "./site";
@@ -56,6 +59,9 @@ export const DEFAULT_COPY = {
   MERCH,
   BLOG,
   BLOG_DESK,
+  SOCIALS,
+  SOCIALS_DESK,
+  CREDIT,
   COMMENTS,
   NOT_FOUND,
 };
@@ -90,6 +96,9 @@ export const COPY_SECTIONS: Record<CopySection, string> = {
   MERCH_DESK: "Merch front desk",
   BLOG: "Blog",
   BLOG_DESK: "Blog front desk",
+  SOCIALS: "Socials",
+  SOCIALS_DESK: "Socials front desk",
+  CREDIT: "Website credit",
   COMMENTS: "Blog comments",
   NOT_FOUND: "Page not found",
 };

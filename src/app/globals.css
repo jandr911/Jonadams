@@ -4001,7 +4001,8 @@ ul.admin-steps {
 
 /* merch */
 .stage[data-room="merch"],
-.stage[data-room="blog"] {
+.stage[data-room="blog"],
+.stage[data-room="socials"] {
   --screen-x: 9%;
   --screen-y: 16.6%;
   --screen-w: 52%;
@@ -4025,16 +4026,19 @@ ul.admin-steps {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.stage[data-room="blog"] .stage__keys {
+.stage[data-room="blog"] .stage__keys,
+.stage[data-room="socials"] .stage__keys {
   grid-auto-rows: calc((100% - 6%) / 3);
   align-content: start;
 }
 .stage[data-room="merch"] .stage__key,
-.stage[data-room="blog"] .stage__key {
+.stage[data-room="blog"] .stage__key,
+.stage[data-room="socials"] .stage__key {
   min-width: 0;
 }
 .stage[data-room="merch"] .stage__key-label,
-.stage[data-room="blog"] .stage__key-label {
+.stage[data-room="blog"] .stage__key-label,
+.stage[data-room="socials"] .stage__key-label {
   display: -webkit-box;
   overflow: hidden;
   line-height: 1.1;
@@ -4824,4 +4828,192 @@ ul.admin-steps {
   .city-pill small {
     font-size: 11px;
   }
+}
+
+/* socials */
+.stage__key-glyph {
+  flex: none;
+  width: max(16px, 1.7cqw);
+  height: max(16px, 1.7cqw);
+  color: color-mix(in srgb, var(--accent) 70%, var(--paper));
+}
+.social-card {
+  position: relative;
+  display: grid;
+  color: var(--paper);
+}
+.social-card__index {
+  font-family: var(--font-serif), serif;
+  line-height: 1;
+  color: var(--accent);
+}
+.social-card__glyph {
+  color: color-mix(in srgb, var(--accent) 75%, var(--paper));
+}
+.social-card__name {
+  font-family: var(--font-serif), serif;
+  font-weight: 600;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.social-card__handle {
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--accent) 70%, var(--paper));
+}
+.social-card__note {
+  line-height: 1.45;
+  color: var(--muted);
+}
+.social-card__follow {
+  justify-self: start;
+  padding-bottom: 2px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  transition: border-color 0.2s, color 0.2s;
+}
+.social-card:hover .social-card__follow,
+.social-card:focus-visible .social-card__follow {
+  color: var(--paper);
+  border-color: var(--paper);
+}
+.social-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -4px;
+}
+.social-card--screen {
+  position: absolute;
+  inset: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto auto auto auto;
+  grid-template-areas:
+    "index glyph"
+    "name glyph"
+    "handle glyph"
+    "note note"
+    "follow follow";
+  column-gap: 3cqw;
+  row-gap: 0.7cqw;
+  padding: 2.4cqw 3cqw 2.6cqw;
+  background: radial-gradient(60% 80% at 80% 50%, color-mix(in srgb, var(--accent) 16%, transparent), transparent);
+}
+.social-card--screen .social-card__index {
+  grid-area: index;
+  align-self: start;
+  font-size: 1.6cqw;
+}
+.social-card--screen .social-card__glyph {
+  grid-area: glyph;
+  align-self: center;
+  width: 15cqw;
+  height: 15cqw;
+  filter: drop-shadow(0 0 1.4cqw color-mix(in srgb, var(--accent) 50%, transparent));
+}
+.social-card--screen .social-card__name {
+  grid-area: name;
+  align-self: end;
+  font-size: 4.6cqw;
+}
+.social-card--screen .social-card__handle {
+  grid-area: handle;
+  font-size: max(12px, 1.4cqw);
+}
+.social-card--screen .social-card__note {
+  grid-area: note;
+  max-width: 48ch;
+  font-size: max(11px, 1.05cqw);
+}
+.social-card--screen .social-card__follow {
+  grid-area: follow;
+  margin-top: 0.6cqw;
+  font-size: max(10px, 0.8cqw);
+}
+.social-card--phone {
+  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-areas:
+    "glyph name"
+    "glyph handle"
+    "glyph note"
+    "glyph follow";
+  column-gap: 16px;
+  row-gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  border-radius: 12px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 78%, transparent), color-mix(in srgb, var(--ink) 92%, transparent));
+}
+.social-card--phone .social-card__index {
+  display: none;
+}
+.social-card--phone .social-card__glyph {
+  grid-area: glyph;
+  align-self: center;
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 40%, transparent));
+}
+.social-card--phone .social-card__name {
+  grid-area: name;
+  font-size: 22px;
+}
+.social-card--phone .social-card__handle {
+  grid-area: handle;
+  font-size: 14px;
+}
+.social-card--phone .social-card__note {
+  grid-area: note;
+  font-size: 13px;
+}
+.social-card--phone .social-card__follow {
+  grid-area: follow;
+  margin-top: 4px;
+  font-size: 11px;
+}
+.site-credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.site-credit__name {
+  color: var(--paper);
+}
+.site-credit__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.site-credit__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--paper);
+  transition: color 0.2s;
+}
+.site-credit__link:hover,
+.site-credit__link:focus-visible {
+  color: var(--gold-2);
+}
+.site-credit__link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.site-credit__glyph {
+  width: 16px;
+  height: 16px;
+  color: var(--gold);
+}
+.site-credit--room {
+  width: min(100% - 32px, 720px);
+  margin: 48px auto 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.site-credit--join {
+  font-size: 10px;
 }

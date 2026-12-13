@@ -228,9 +228,17 @@ export const ROOMS_WITHOUT_DISTRICT: RoomPlace[] = [
     blurb: "Notes, photos and videos from Jonathan",
     accent: "var(--amber)",
   },
+  {
+    id: "socials",
+    href: "/socials",
+    label: "Socials",
+    sub: "The Belt",
+    blurb: "Every account Jonathan posts on",
+    accent: "var(--pink)",
+  },
 ];
 
-const NAV_ORDER = ["blog", "club", "merch", "listen", "watch", "creatives"];
+const NAV_ORDER = ["blog", "club", "merch", "listen", "watch", "creatives", "socials"];
 
 function navRank(place: RoomPlace) {
   const rank = NAV_ORDER.indexOf(place.id);
