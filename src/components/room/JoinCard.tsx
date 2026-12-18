@@ -1,17 +1,22 @@
 import { fill, type SiteCopy } from "@/content/copy";
 import { getContent } from "@/lib/content";
-import { mailHref, phoneDigits, telHref, whatsappHref } from "./contact";
+import { mailHref, phoneDigits, smsHref, telHref, whatsappHref } from "./contact";
 import CopyValue from "./CopyValue";
 import JoinDialog from "./JoinDialog";
 import SiteCredit from "./SiteCredit";
+
+interface ContactLink {
+  label: string;
+  href: string;
+}
 
 interface ContactRow {
   label: string;
   value: string;
   display: string;
-  action: string;
-  href: string;
+  join: ContactLink;
   external: boolean;
+  other?: ContactLink;
 }
 
 function formatPhone(digits: string) {
@@ -27,14 +32,14 @@ function formatPhone(digits: string) {
 
 function contactRows({ JOIN, SITE }: SiteCopy): ContactRow[] {
   const rows: ContactRow[] = [];
+  const message = fill(JOIN.message, { name: SITE.name });
   const digits = phoneDigits(SITE.whatsapp);
   if (digits) {
     rows.push({
       label: JOIN.whatsapp.label,
       value: `+${digits}`,
       display: formatPhone(digits),
-      action: JOIN.whatsapp.action,
-      href: whatsappHref(digits, fill(JOIN.message, { name: SITE.name })),
+      join: { label: JOIN.whatsapp.action, href: whatsappHref(digits, message) },
       external: true,
     });
   }
@@ -44,9 +49,9 @@ function contactRows({ JOIN, SITE }: SiteCopy): ContactRow[] {
       label: JOIN.phone.label,
       value: `+${phone}`,
       display: formatPhone(phone),
-      action: JOIN.phone.action,
-      href: telHref(SITE.phone),
+      join: { label: JOIN.phone.join, href: smsHref(SITE.phone, message) },
       external: false,
+      other: { label: JOIN.phone.action, href: telHref(SITE.phone) },
     });
   }
   if (SITE.submitEmail) {
@@ -54,8 +59,7 @@ function contactRows({ JOIN, SITE }: SiteCopy): ContactRow[] {
       label: JOIN.email.label,
       value: SITE.submitEmail,
       display: SITE.submitEmail,
-      action: JOIN.email.action,
-      href: mailHref(SITE.submitEmail, fill(JOIN.subject, { name: SITE.name })),
+      join: { label: JOIN.email.join, href: mailHref(SITE.submitEmail, fill(JOIN.subject, { name: SITE.name }), message) },
       external: false,
     });
   }
@@ -76,16 +80,21 @@ export default async function JoinCard() {
       <h2 id="join-title" className="join-card__title">
         {JOIN.title}
       </h2>
-      <p className="join-card__note">{JOIN.note}</p>
+      <p className="join-card__note">{JOIN.tapNote}</p>
       {rows.length ? (
         <ul className="join-card__contacts">
           {rows.map((row) => (
             <li key={row.label} className="join-contact">
               <span className="join-contact__label">{row.label}</span>
-              <CopyValue value={row.value} display={row.display} />
-              <a className="join-contact__action" href={row.href} target={row.external ? "_blank" : undefined} rel={row.external ? "noreferrer" : undefined}>
-                {row.action}
+              <a className="join-contact__join" href={row.join.href} target={row.external ? "_blank" : undefined} rel={row.external ? "noreferrer" : undefined}>
+                {row.join.label}
               </a>
+              <CopyValue value={row.value} display={row.display} />
+              {row.other && (
+                <a className="join-contact__action" href={row.other.href}>
+                  {row.other.label}
+                </a>
+              )}
             </li>
           ))}
         </ul>

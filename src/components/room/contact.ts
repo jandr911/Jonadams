@@ -10,6 +10,10 @@ export function telHref(phone: string) {
   return `tel:+${phoneDigits(phone)}`;
 }
 
+export function smsHref(phone: string, body: string) {
+  return `sms:+${phoneDigits(phone)}?&body=${encodeURIComponent(body)}`;
+}
+
 export function mailHref(email: string, subject: string, body?: string) {
   const query = `subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
   return `mailto:${email}?${query}`;
