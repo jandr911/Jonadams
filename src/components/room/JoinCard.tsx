@@ -1,9 +1,10 @@
 import { fill, type SiteCopy } from "@/content/copy";
 import { getContent } from "@/lib/content";
-import { mailHref, phoneDigits, smsHref, telHref, whatsappHref } from "./contact";
+import { mailHref, phoneDigits, smsHref, telHref, webHref, whatsappHref } from "./contact";
 import CopyValue from "./CopyValue";
 import JoinDialog from "./JoinDialog";
 import SiteCredit from "./SiteCredit";
+import SocialGlyph, { socialKind } from "./SocialGlyph";
 
 interface ContactLink {
   label: string;
@@ -68,7 +69,13 @@ function contactRows({ JOIN, SITE }: SiteCopy): ContactRow[] {
 
 export default async function JoinCard() {
   const { copy, links: allLinks } = await getContent();
-  const links = allLinks.filter((l) => l.href);
+  const links = allLinks
+    .filter((l) => l.href)
+    .map((l) => {
+      const href = webHref(l.href);
+      return { label: l.label, href, kind: socialKind(href) };
+    })
+    .sort((a, b) => Number(b.kind === "instagram") - Number(a.kind === "instagram"));
   const { CONTACT, JOIN, SITE } = copy;
   const rows = contactRows(copy);
   const contacts = [
@@ -101,16 +108,24 @@ export default async function JoinCard() {
       ) : (
         <span className="join-card__soon">{JOIN.soon}</span>
       )}
-      {links.length + contacts.length > 0 && (
+      {links.length > 0 && (
+        <nav className="join-card__follow" aria-label={fill(CONTACT.follow, { artist: SITE.artist })}>
+          <span className="join-card__follow-label">{fill(CONTACT.follow, { artist: SITE.artist })}</span>
+          <span className="join-card__follow-links">
+            {links.map((l) => (
+              <a key={l.label} className="join-card__follow-link" href={l.href} target="_blank" rel="noreferrer">
+                <SocialGlyph kind={l.kind} className="join-card__follow-glyph" />
+                {l.label}
+              </a>
+            ))}
+          </span>
+        </nav>
+      )}
+      {contacts.length > 0 && (
         <nav className="join-card__links" aria-label={CONTACT.elsewhere}>
           {contacts.map((c) => (
             <a key={c.label} href={`mailto:${c.email}`}>
               {c.label}
-            </a>
-          ))}
-          {links.map((l) => (
-            <a key={l.label} href={l.href} target="_blank" rel="noreferrer">
-              {l.label}
             </a>
           ))}
         </nav>
