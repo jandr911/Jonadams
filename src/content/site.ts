@@ -79,15 +79,15 @@ export const LOADER = {
 
 export const JOIN = {
   title: "Join the list",
-  note: "Send your name and we'll add you, first word on every drop.",
+  tapNote: "Tap one, hit send, and you're on the list. First word on every drop.",
   soon: "List opens soon",
   plaque: "First word on every drop",
   close: "Close",
   subject: "Add me to the {name} list",
   message: "Hi Jonathan, add me to the {name} list.",
   whatsapp: { label: "WhatsApp", action: "Message on WhatsApp" },
-  phone: { label: "Phone", action: "Call" },
-  email: { label: "Email", action: "Write an email" },
+  phone: { label: "Text", action: "Call instead", join: "Text to join" },
+  email: { label: "Email", join: "Email to join" },
   copy: "Copy",
   copied: "Copied",
   copyBlocked: "Copy blocked, text selected",
