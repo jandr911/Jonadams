@@ -177,7 +177,7 @@ export default async function SocialsScene({ links }: { links: LinkRow[] }) {
       key: {
         id: "credit",
         index,
-        label: CREDIT.name || CREDIT.label,
+        label: CREDIT.key,
         href: creditFirst.href,
         external: creditFirst.external,
         glyph: <SocialGlyph kind={creditFirst.kind} className="stage__key-glyph" />,
