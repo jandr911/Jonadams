@@ -2476,6 +2476,49 @@ a.site-nav__link:hover .site-nav__sub,
 .join-card__links a:hover {
   color: var(--gold-2);
 }
+.join-card__follow {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.join-card__follow-label {
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.join-card__follow-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+.join-card__follow-link {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.join-card__follow-link:hover,
+.join-card__follow-link:focus-visible {
+  background: var(--gold-2);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 18%, transparent);
+  outline: none;
+}
+.join-card__follow-glyph {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
 .join-card__meta {
   padding-top: 12px;
   border-top: 1px solid var(--line);
@@ -5033,6 +5076,9 @@ ul.admin-steps {
 }
 .site-credit--join {
   font-size: 10px;
+}
+.site-credit--join .site-credit__glyph {
+  color: var(--muted);
 }
 .credit-card__by {
   letter-spacing: 0.24em;

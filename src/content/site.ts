@@ -108,6 +108,7 @@ export const CONTACT = {
   booking: "Booking",
   press: "Press",
   elsewhere: "Elsewhere",
+  follow: "Follow {artist}",
 };
 
 export const DISTRICT_EYEBROW: string = "District {index}";
@@ -280,6 +281,8 @@ export const SOCIALS_DESK = [
 
 export const CREDIT = {
   label: "Website by",
+  owner: "{artist}",
+  composed: "Composed by",
   name: "",
   instagram: "",
   email: "",
