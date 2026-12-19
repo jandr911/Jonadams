@@ -59,13 +59,22 @@ export function CreditCard({ copy, index, className, mirrorsKey = false }: Credi
   const links = creditLinks(copy);
   const [first] = links;
   if (!first) return null;
-  const { CREDIT } = copy;
+  const { CREDIT, SITE } = copy;
+  const owner = fill(CREDIT.owner, { artist: SITE.artist });
   return (
     <div className={`social-card credit-card ${className}`} aria-hidden={mirrorsKey || undefined}>
       {index && <span className="social-card__index">{index}</span>}
       <SocialGlyph kind={first.kind} className="social-card__glyph" />
-      <span className="credit-card__by">{CREDIT.name ? CREDIT.composed : CREDIT.label}</span>
-      {CREDIT.name && <span className="social-card__name">{CREDIT.name}</span>}
+      <span className="credit-card__by">
+        {CREDIT.label}
+        {owner && <span className="credit-card__who"> {owner}</span>}
+      </span>
+      {CREDIT.name && (
+        <span className="credit-card__by credit-card__by--composed">
+          {CREDIT.composed}
+          <span className="credit-card__who"> {CREDIT.name}</span>
+        </span>
+      )}
       <span className="credit-card__links">
         {links.map((l) => {
           const body = (

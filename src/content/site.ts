@@ -283,6 +283,7 @@ export const CREDIT = {
   label: "Website by",
   owner: "{artist}",
   composed: "Composed by",
+  key: "Credits",
   name: "",
   instagram: "",
   email: "",

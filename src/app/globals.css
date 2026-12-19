@@ -5091,18 +5091,25 @@ ul.admin-steps {
   letter-spacing: 0.22em;
   text-transform: uppercase;
 }
+.credit-card__who {
+  color: var(--paper);
+}
 .credit-card.social-card--screen {
   grid-template-rows: 1fr auto auto auto;
   grid-template-areas:
     "index glyph"
     "by glyph"
-    "name glyph"
+    "composed glyph"
     "links links";
+  row-gap: 0.8cqw;
 }
 .credit-card.social-card--screen .credit-card__by {
   grid-area: by;
   align-self: end;
-  font-size: max(10px, 0.8cqw);
+  font-size: max(12px, 1.5cqw);
+}
+.credit-card.social-card--screen .credit-card__by--composed {
+  grid-area: composed;
 }
 .credit-card.social-card--screen .credit-card__links {
   grid-area: links;
@@ -5117,13 +5124,16 @@ ul.admin-steps {
 .credit-card.social-card--phone {
   grid-template-areas:
     "glyph by"
-    "glyph name"
+    "glyph composed"
     "glyph links";
   row-gap: 6px;
 }
 .credit-card.social-card--phone .credit-card__by {
   grid-area: by;
-  font-size: 11px;
+  font-size: 12px;
+}
+.credit-card.social-card--phone .credit-card__by--composed {
+  grid-area: composed;
 }
 .credit-card.social-card--phone .credit-card__links {
   grid-area: links;
